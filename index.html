@@ -1,177 +1,484 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" dir="ltr">
-<head>
-<meta charset="utf-8">
-<title>Madrasa Dar-ul-Quran le Ishaat al-Tawheed wal-Sunnah</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A madrasa in Mingora, Swat, teaching the Quran and the Sunnah. Since 2017.">
-<link rel="icon" href="assets/images/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;600&family=Public+Sans:wght@400;600&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-<header class="top">
-  <a class="brand" href="#home"><img src="assets/images/logo.png" alt="" width="40" height="40"><span><b data-i18n="b_name">Madrasa Dar-ul-Quran le Ishaat al-Tawheed wal-Sunnah</b><small data-i18n="b_est">Since 2017</small></span></a>
-  <nav aria-label="Main">
-    <a href="#home" data-i18n="n_home">Home</a>
-    <a href="#about" data-i18n="n_about">About</a>
-    <a href="#programs" data-i18n="n_programs">Programs</a>
-    <a href="#admissions" data-i18n="n_admissions">Admissions</a>
-    <a href="#faculty" data-i18n="n_faculty">Faculty</a>
-    <a href="#gallery" data-i18n="n_gallery">Gallery</a>
-    <a href="#contact" data-i18n="n_contact">Contact</a>
-  </nav>
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-l="en">EN</button><button type="button" data-l="ur">اردو</button><button type="button" data-l="ar">عربي</button>
-  </div>
-</header>
+  <head>
+    <meta charset="utf-8" />
+    <title>Madrasa Dar-ul-Quran le Ishaat al-Tawheed wal-Sunnah</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      try {
+        var t = localStorage.getItem("madrasa-theme");
+        if (!t)
+          t = matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    </script>
+    <meta
+      name="description"
+      content="A madrasa in Mingora, Swat, teaching the Quran and the Sunnah. Since 2017."
+    />
+    <link rel="icon" href="assets/images/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;600&family=Public+Sans:wght@400;600&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="#home"
+        ><img src="assets/images/logo.png" alt="" width="40" height="40" /><span
+          ><b data-i18n="b_name"
+            >Madrasa Dar-ul-Quran le Ishaat al-Tawheed wal-Sunnah</b
+          ><small data-i18n="b_est">Since 2017</small></span
+        ></a
+      >
+      <div class="tools">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme"
+          aria-label="Switch between light and dark theme"
+        >
+          <svg
+            class="moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" />
+          </svg>
+          <svg
+            class="sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+            />
+          </svg>
+        </button>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-l="en">EN</button
+          ><button type="button" data-l="ur">اردو</button
+          ><button type="button" data-l="ar">عربي</button>
+        </div>
+        <button
+          type="button"
+          class="icon-btn menu-btn"
+          id="menu"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+      <nav id="nav" aria-label="Main">
+        <a href="#home" data-i18n="n_home">Home</a>
+        <a href="#about" data-i18n="n_about">About</a>
+        <a href="#programs" data-i18n="n_programs">Programs</a>
+        <a href="#admissions" data-i18n="n_admissions">Admissions</a>
+        <a href="#faculty" data-i18n="n_faculty">Faculty</a>
+        <a href="#gallery" data-i18n="n_gallery">Gallery</a>
+        <a href="#contact" data-i18n="n_contact">Contact</a>
+      </nav>
+    </header>
 
-<main>
-<section class="view" id="home">
-  <div class="hero wrap">
-    <div>
-      <h1 data-i18n="h_title">Quran, Islamic studies and good manners, taught with patience</h1>
-      <p class="lead" data-i18n="h_lead">A madrasa in Mingora, Swat, teaching the Quran and the Sunnah with attention to every student.</p>
-      <p class="actions"><a class="btn" href="#admissions" data-i18n="h_cta1">Apply for admission</a><a class="btn ghost" href="#programs" data-i18n="h_cta2">See programs</a></p>
-    </div>
-    <figure class="arch ph"><img src="assets/images/hero.jpg" alt="" onerror="this.remove()"></figure>
-  </div>
-  <div class="wrap">
-    <h2 data-i18n="t_teach">What we teach</h2>
-    <div class="rows">
-      <div><h3 data-i18n="p1n">Hifz-ul-Quran</h3><p data-i18n="p1d">Full memorization with daily revision and tajweed correction.</p></div>
-      <div><h3 data-i18n="p2n">Nazra and Tajweed</h3><p data-i18n="p2d">Correct recitation, from the first letters to fluent reading.</p></div>
-      <div><h3 data-i18n="p3n">Alim Course</h3><p data-i18n="p3d">Tafseer, Hadith, Fiqh and Arabic over eight years.</p></div>
-      <div><h3 data-i18n="p4n">Evening Classes</h3><p data-i18n="p4d">For school students and working adults.</p></div>
-    </div>
-  </div>
-  <div class="band"><div class="wrap narrow verse"><p class="ayah" lang="ar" dir="rtl">وَأَنْ أَتْلُوَ الْقُرْآنَ</p><p class="sign" data-i18n="br_tr">“And to recite the Quran.” An-Naml 27:92</p><h2 data-i18n="br_t">From the madrasa's emblem</h2></div></div>
-</section>
+    <main>
+      <section class="view" id="home">
+        <div class="stage">
+          <div class="stage-bg">
+            <img class="day" src="assets/images/herolight.jpeg" alt="" />
+            <img class="night" src="assets/images/herodark.jpeg" alt="" />
+          </div>
+          <div class="stage-in">
+            <h1 data-i18n="h_title">
+              Quran, Islamic studies and good manners, taught with patience
+            </h1>
+            <p class="lead" data-i18n="h_lead">
+              A madrasa in Mingora, Swat, teaching the Quran and the Sunnah with
+              attention to every student.
+            </p>
+            <p class="actions">
+              <a class="btn" href="#admissions" data-i18n="h_cta1"
+                >Apply for admission</a
+              ><a class="btn ghost" href="#programs" data-i18n="h_cta2"
+                >See programs</a
+              >
+            </p>
+          </div>
+        </div>
+        <div class="wrap">
+          <h2 data-i18n="t_teach">What we teach</h2>
+          <div class="rows">
+            <div>
+              <h3 data-i18n="p1n">Hifz-ul-Quran</h3>
+              <p data-i18n="p1d">
+                Full memorization with daily revision and tajweed correction.
+              </p>
+            </div>
+            <div>
+              <h3 data-i18n="p2n">Nazra and Tajweed</h3>
+              <p data-i18n="p2d">
+                Correct recitation, from the first letters to fluent reading.
+              </p>
+            </div>
+            <div>
+              <h3 data-i18n="p3n">Alim Course</h3>
+              <p data-i18n="p3d">
+                Tafseer, Hadith, Fiqh and Arabic over eight years.
+              </p>
+            </div>
+            <div>
+              <h3 data-i18n="p4n">Evening Classes</h3>
+              <p data-i18n="p4d">For school students and working adults.</p>
+            </div>
+          </div>
+        </div>
+        <div class="band">
+          <div class="wrap narrow verse">
+            <p class="ayah" lang="ar" dir="rtl">وَأَنْ أَتْلُوَ الْقُرْآنَ</p>
+            <p class="sign" data-i18n="br_tr">
+              “And to recite the Quran.” An-Naml 27:92
+            </p>
+            <h2 data-i18n="br_t">From the madrasa's emblem</h2>
+          </div>
+        </div>
+      </section>
 
-<section class="view" id="about">
-  <div class="wrap split">
-    <div>
-      <h1 data-i18n="a_t">About us</h1>
-      <p data-i18n="a_p1">The madrasa began in 2017 at Masjid Quba in Rehman Nagar, Mingora, Swat. Its name states its purpose: spreading the Quran, tawheed and the Sunnah. It is a registered institution.</p>
-      <p data-i18n="a_p2">The campus has a prayer hall, a library and a wudu area.</p>
-    </div>
-    <figure class="arch ph"><img src="assets/images/about.jpg" alt="" onerror="this.remove()"></figure>
-  </div>
-  <div class="wrap">
-    <h2 data-i18n="v_t">What we hold to</h2>
-    <div class="rows three">
-      <div><h3 data-i18n="v1t">Sincerity</h3><p data-i18n="v1d">We teach for the sake of Allah, not for marks alone.</p></div>
-      <div><h3 data-i18n="v2t">Accuracy</h3><p data-i18n="v2d">Every recitation and ruling is checked against reliable sources.</p></div>
-      <div><h3 data-i18n="v3t">Respect</h3><p data-i18n="v3d">Students, parents and teachers deal with each other with courtesy.</p></div>
-    </div>
-  </div>
-</section>
+      <section class="view" id="about">
+        <div class="wrap split">
+          <div>
+            <h1 data-i18n="a_t">About us</h1>
+            <p data-i18n="a_p1">
+              The madrasa began in 2017 at Masjid Quba in Rehman Nagar, Mingora,
+              Swat. Its name states its purpose: spreading the Quran, tawheed
+              and the Sunnah. It is a registered institution.
+            </p>
+            <p data-i18n="a_p2">
+              The campus has a prayer hall, a library and a wudu area.
+            </p>
+          </div>
+          <figure class="arch ph">
+            <img src="assets/images/about.jpg" alt="" onerror="this.remove()" />
+          </figure>
+        </div>
+        <div class="wrap">
+          <h2 data-i18n="v_t">What we hold to</h2>
+          <div class="rows three">
+            <div>
+              <h3 data-i18n="v1t">Sincerity</h3>
+              <p data-i18n="v1d">
+                We teach for the sake of Allah, not for marks alone.
+              </p>
+            </div>
+            <div>
+              <h3 data-i18n="v2t">Accuracy</h3>
+              <p data-i18n="v2d">
+                Every recitation and ruling is checked against reliable sources.
+              </p>
+            </div>
+            <div>
+              <h3 data-i18n="v3t">Respect</h3>
+              <p data-i18n="v3d">
+                Students, parents and teachers deal with each other with
+                courtesy.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<section class="view" id="programs">
-  <div class="wrap">
-    <h1 data-i18n="pg_t">Programs</h1>
-    <p data-i18n="pg_intro">Every program includes daily duas, salah practice and basic manners.</p>
-    <div class="scroll"><table>
-      <thead><tr><th data-i18n="th_prog">Program</th><th data-i18n="th_age">Age</th><th data-i18n="th_dur">Duration</th><th data-i18n="th_fee">Monthly fee</th></tr></thead>
-      <tbody>
-        <tr><td data-i18n="p1n">Hifz-ul-Quran</td><td data-i18n="a1">7 to 15</td><td data-i18n="du1">3 to 4 years</td><td><span data-i18n="cur">Rs.</span> 3,000</td></tr>
-        <tr><td data-i18n="p2n">Nazra and Tajweed</td><td data-i18n="a2">5 and above</td><td data-i18n="du2">1 to 2 years</td><td><span data-i18n="cur">Rs.</span> 2,000</td></tr>
-        <tr><td data-i18n="p3n">Alim Course</td><td data-i18n="a3">12 and above</td><td data-i18n="du3">8 years</td><td><span data-i18n="cur">Rs.</span> 3,500</td></tr>
-        <tr><td data-i18n="p4n">Evening Classes</td><td data-i18n="a4">All ages</td><td data-i18n="du4">Ongoing</td><td><span data-i18n="cur">Rs.</span> 1,200</td></tr>
-      </tbody>
-    </table></div>
-    <p class="note" data-i18n="pg_note">Fees shown are examples. Fee waivers are available for orphans and families in need.</p>
-  </div>
-</section>
+      <section class="view" id="programs">
+        <div class="wrap">
+          <h1 data-i18n="pg_t">Programs</h1>
+          <p data-i18n="pg_intro">
+            Every program includes daily duas, salah practice and basic manners.
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="th_prog">Program</th>
+                  <th data-i18n="th_age">Age</th>
+                  <th data-i18n="th_dur">Duration</th>
+                  <th data-i18n="th_fee">Monthly fee</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-i18n="p1n">Hifz-ul-Quran</td>
+                  <td data-i18n="a1">7 to 15</td>
+                  <td data-i18n="du1">3 to 4 years</td>
+                  <td><span data-i18n="cur">Rs.</span> 3,000</td>
+                </tr>
+                <tr>
+                  <td data-i18n="p2n">Nazra and Tajweed</td>
+                  <td data-i18n="a2">5 and above</td>
+                  <td data-i18n="du2">1 to 2 years</td>
+                  <td><span data-i18n="cur">Rs.</span> 2,000</td>
+                </tr>
+                <tr>
+                  <td data-i18n="p3n">Alim Course</td>
+                  <td data-i18n="a3">12 and above</td>
+                  <td data-i18n="du3">8 years</td>
+                  <td><span data-i18n="cur">Rs.</span> 3,500</td>
+                </tr>
+                <tr>
+                  <td data-i18n="p4n">Evening Classes</td>
+                  <td data-i18n="a4">All ages</td>
+                  <td data-i18n="du4">Ongoing</td>
+                  <td><span data-i18n="cur">Rs.</span> 1,200</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note" data-i18n="pg_note">
+            Fees shown are examples. Fee waivers are available for orphans and
+            families in need.
+          </p>
+        </div>
+      </section>
 
-<section class="view" id="admissions">
-  <div class="wrap narrow">
-    <h1 data-i18n="ad_t">Admissions</h1>
-    <p data-i18n="ad_intro">Admissions open every year in Shawwal. Seats are limited, so please apply early.</p>
-    <h2 data-i18n="ad_h1">How to apply</h2>
-    <ol class="steps">
-      <li data-i18n="s1">Send an enquiry from the Contact page or visit the office.</li>
-      <li data-i18n="s2">Meet the principal with your child for a short, friendly assessment.</li>
-      <li data-i18n="s3">Submit the documents listed below.</li>
-      <li data-i18n="s4">Pay the admission fee and collect the class timetable.</li>
-    </ol>
-    <h2 data-i18n="ad_h2">Documents needed</h2>
-    <ul class="docs">
-      <li data-i18n="d1">Child's B-Form or birth certificate</li>
-      <li data-i18n="d2">Parent or guardian CNIC copy</li>
-      <li data-i18n="d3">Two passport-size photos</li>
-      <li data-i18n="d4">Previous school record, if any</li>
-    </ul>
-    <p><a class="btn" href="#contact" data-i18n="ad_cta">Send an enquiry</a></p>
-  </div>
-</section>
+      <section class="view" id="admissions">
+        <div class="wrap narrow">
+          <h1 data-i18n="ad_t">Admissions</h1>
+          <p data-i18n="ad_intro">
+            Admissions open every year in Shawwal. Seats are limited, so please
+            apply early.
+          </p>
+          <h2 data-i18n="ad_h1">How to apply</h2>
+          <ol class="steps">
+            <li data-i18n="s1">
+              Send an enquiry from the Contact page or visit the office.
+            </li>
+            <li data-i18n="s2">
+              Meet the principal with your child for a short, friendly
+              assessment.
+            </li>
+            <li data-i18n="s3">Submit the documents listed below.</li>
+            <li data-i18n="s4">
+              Pay the admission fee and collect the class timetable.
+            </li>
+          </ol>
+          <h2 data-i18n="ad_h2">Documents needed</h2>
+          <ul class="docs">
+            <li data-i18n="d1">Child's B-Form or birth certificate</li>
+            <li data-i18n="d2">Parent or guardian CNIC copy</li>
+            <li data-i18n="d3">Two passport-size photos</li>
+            <li data-i18n="d4">Previous school record, if any</li>
+          </ul>
+          <p>
+            <a class="btn" href="#contact" data-i18n="ad_cta"
+              >Send an enquiry</a
+            >
+          </p>
+        </div>
+      </section>
 
-<section class="view" id="faculty">
-  <div class="wrap">
-    <h1 data-i18n="fa_t">Faculty</h1>
-    <p data-i18n="fa_intro">Lessons are taught in small circles. Each student recites to a teacher, who listens and corrects.</p>
-    <div class="duo">
-      <figure class="ph"><img src="assets/images/faculty-1.jpg" alt="" onerror="this.remove()"></figure>
-      <figure class="ph"><img src="assets/images/faculty-2.jpg" alt="" onerror="this.remove()"></figure>
-    </div>
-  </div>
-</section>
+      <section class="view" id="faculty">
+        <div class="wrap">
+          <h1 data-i18n="fa_t">Faculty</h1>
+          <p data-i18n="fa_intro">
+            Lessons are taught in small circles. Each student recites to a
+            teacher, who listens and corrects.
+          </p>
+          <div class="duo">
+            <figure class="ph">
+              <img
+                src="assets/images/faculty-1.jpg"
+                alt=""
+                onerror="this.remove()"
+              />
+            </figure>
+            <figure class="ph">
+              <img
+                src="assets/images/faculty-2.jpg"
+                alt=""
+                onerror="this.remove()"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
 
-<section class="view" id="gallery">
-  <div class="wrap">
-    <h1 data-i18n="g_t">Gallery</h1>
-    <p data-i18n="g_intro">Life at the madrasa.</p>
-    <div class="shots">
-      <figure class="ph"><img src="assets/images/gallery-1.jpg" alt="" onerror="this.remove()"></figure>
-      <figure class="ph"><img src="assets/images/gallery-2.jpg" alt="" onerror="this.remove()"></figure>
-      <figure class="ph"><img src="assets/images/gallery-3.jpg" alt="" onerror="this.remove()"></figure>
-      <figure class="ph"><img src="assets/images/gallery-4.jpg" alt="" onerror="this.remove()"></figure>
-      <figure class="ph"><img src="assets/images/gallery-5.jpg" alt="" onerror="this.remove()"></figure>
-      <figure class="ph"><img src="assets/images/gallery-6.jpg" alt="" onerror="this.remove()"></figure>
-      <figure class="ph"><img src="assets/images/gallery-7.jpg" alt="" onerror="this.remove()"></figure>
-      <figure class="ph"><img src="assets/images/gallery-8.jpg" alt="" onerror="this.remove()"></figure>
-      <figure class="ph"><img src="assets/images/gallery-9.jpg" alt="" onerror="this.remove()"></figure>
-      <figure class="ph"><img src="assets/images/gallery-10.jpg" alt="" onerror="this.remove()"></figure>
-      <figure class="ph"><img src="assets/images/gallery-11.jpg" alt="" onerror="this.remove()"></figure>
-      <figure class="ph"><img src="assets/images/gallery-12.jpg" alt="" onerror="this.remove()"></figure>
-    </div>
-  </div>
-</section>
+      <section class="view" id="gallery">
+        <div class="wrap">
+          <h1 data-i18n="g_t">Gallery</h1>
+          <p data-i18n="g_intro">Life at the madrasa.</p>
+          <div class="shots">
+            <figure class="ph">
+              <img
+                src="assets/images/gallery-1.jpg"
+                alt=""
+                onerror="this.remove()"
+              />
+            </figure>
+            <figure class="ph">
+              <img
+                src="assets/images/gallery-2.jpg"
+                alt=""
+                onerror="this.remove()"
+              />
+            </figure>
+            <figure class="ph">
+              <img
+                src="assets/images/gallery-3.jpg"
+                alt=""
+                onerror="this.remove()"
+              />
+            </figure>
+            <figure class="ph">
+              <img
+                src="assets/images/gallery-4.jpg"
+                alt=""
+                onerror="this.remove()"
+              />
+            </figure>
+            <figure class="ph">
+              <img
+                src="assets/images/gallery-5.jpg"
+                alt=""
+                onerror="this.remove()"
+              />
+            </figure>
+            <figure class="ph">
+              <img
+                src="assets/images/gallery-6.jpg"
+                alt=""
+                onerror="this.remove()"
+              />
+            </figure>
+            <figure class="ph">
+              <img
+                src="assets/images/gallery-7.jpg"
+                alt=""
+                onerror="this.remove()"
+              />
+            </figure>
+            <figure class="ph">
+              <img
+                src="assets/images/gallery-8.jpg"
+                alt=""
+                onerror="this.remove()"
+              />
+            </figure>
+            <figure class="ph">
+              <img
+                src="assets/images/gallery-9.jpg"
+                alt=""
+                onerror="this.remove()"
+              />
+            </figure>
+            <figure class="ph">
+              <img
+                src="assets/images/gallery-10.jpg"
+                alt=""
+                onerror="this.remove()"
+              />
+            </figure>
+            <figure class="ph">
+              <img
+                src="assets/images/gallery-11.jpg"
+                alt=""
+                onerror="this.remove()"
+              />
+            </figure>
+            <figure class="ph">
+              <img
+                src="assets/images/gallery-12.jpg"
+                alt=""
+                onerror="this.remove()"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
 
-<section class="view" id="contact">
-  <div class="wrap split">
-    <div>
-      <h1 data-i18n="c_t">Contact</h1>
-      <dl class="info">
-        <dt data-i18n="c_l1">Office hours</dt><dd data-i18n="c_v1">Saturday to Thursday, 8:00 am to 2:00 pm. Closed on Friday.</dd>
-        <dt data-i18n="c_l2">Phone</dt><dd dir="ltr">0300 0000000</dd>
-        <dt data-i18n="c_l3">Email</dt><dd dir="ltr">info@madrasa-example.org</dd>
-        <dt data-i18n="c_l4">Address</dt><dd data-i18n="c_v4">Masjid Quba, Mohalla Rehman Nagar, Aingro Dheri, Bypass, Mingora, Swat</dd>
-      </dl>
-    </div>
-    <div class="enq">
-      <h2 data-i18n="fl_h">Send an enquiry</h2>
-      <label for="fn" data-i18n="fl_name">Parent's name</label><input id="fn" autocomplete="name">
-      <label for="fp" data-i18n="fl_phone">Phone number</label><input id="fp" type="tel" dir="ltr" autocomplete="tel">
-      <label for="fg" data-i18n="fl_prog">Program</label>
-      <select id="fg"><option data-i18n="p1n">Hifz-ul-Quran</option><option data-i18n="p2n">Nazra and Tajweed</option><option data-i18n="p3n">Alim Course</option><option data-i18n="p4n">Evening Classes</option></select>
-      <label for="fm" data-i18n="fl_msg">Message</label><textarea id="fm" rows="4"></textarea>
-      <p><button class="btn" id="send" type="button" data-i18n="fl_send">Send enquiry</button></p>
-      <p class="ok" id="ok" role="status"></p>
-    </div>
-  </div>
-</section>
-</main>
+      <section class="view" id="contact">
+        <div class="wrap split">
+          <div>
+            <h1 data-i18n="c_t">Contact</h1>
+            <dl class="info">
+              <dt data-i18n="c_l1">Office hours</dt>
+              <dd data-i18n="c_v1">
+                Saturday to Thursday, 8:00 am to 2:00 pm. Closed on Friday.
+              </dd>
+              <dt data-i18n="c_l2">Phone</dt>
+              <dd dir="ltr">0300 0000000</dd>
+              <dt data-i18n="c_l3">Email</dt>
+              <dd dir="ltr">info@madrasa-example.org</dd>
+              <dt data-i18n="c_l4">Address</dt>
+              <dd data-i18n="c_v4">
+                Masjid Quba, Mohalla Rehman Nagar, Aingro Dheri, Bypass,
+                Mingora, Swat
+              </dd>
+            </dl>
+          </div>
+          <div class="enq">
+            <h2 data-i18n="fl_h">Send an enquiry</h2>
+            <label for="fn" data-i18n="fl_name">Parent's name</label
+            ><input id="fn" autocomplete="name" />
+            <label for="fp" data-i18n="fl_phone">Phone number</label
+            ><input id="fp" type="tel" dir="ltr" autocomplete="tel" />
+            <label for="fg" data-i18n="fl_prog">Program</label>
+            <select id="fg">
+              <option data-i18n="p1n">Hifz-ul-Quran</option>
+              <option data-i18n="p2n">Nazra and Tajweed</option>
+              <option data-i18n="p3n">Alim Course</option>
+              <option data-i18n="p4n">Evening Classes</option>
+            </select>
+            <label for="fm" data-i18n="fl_msg">Message</label
+            ><textarea id="fm" rows="4"></textarea>
+            <p>
+              <button class="btn" id="send" type="button" data-i18n="fl_send">
+                Send enquiry
+              </button>
+            </p>
+            <p class="ok" id="ok" role="status"></p>
+          </div>
+        </div>
+      </section>
+    </main>
 
-<footer>
-  <div class="wrap foot">
-    <p><b data-i18n="b_name">Madrasa Dar-ul-Quran le Ishaat al-Tawheed wal-Sunnah</b></p>
-    <p data-i18n="ft">Teaching the Quran with understanding and good character.</p>
-    <p data-i18n="ft2">Registration no. 39484/15185</p>
-  </div>
-</footer>
-<script src="js/lang.js"></script>
-<script src="js/main.js"></script>
-</body>
+    <footer>
+      <div class="wrap foot">
+        <p>
+          <b data-i18n="b_name"
+            >Madrasa Dar-ul-Quran le Ishaat al-Tawheed wal-Sunnah</b
+          >
+        </p>
+        <p data-i18n="ft">
+          Teaching the Quran with understanding and good character.
+        </p>
+        <p data-i18n="ft2">Registration no. 39484/15185</p>
+      </div>
+    </footer>
+    <script src="js/lang.js"></script>
+    <script src="js/main.js"></script>
+  </body>
 </html>
