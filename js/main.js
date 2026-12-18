@@ -95,7 +95,87 @@
       menu.setAttribute("aria-expanded", "false");
     }
   });
-
+  var box = document.querySelector(".slides");
+  if (box) {
+    var items = [].slice.call(box.querySelectorAll(".slide")),
+      dotsBox = box.querySelector(".dots");
+    var cur = 0,
+      timer = null;
+    var reduce =
+      window.matchMedia &&
+      matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var dots = items.map(function (_, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Photo " + (i + 1));
+      b.addEventListener("click", function () {
+        go(i);
+        restart();
+      });
+      dotsBox.appendChild(b);
+      return b;
+    });
+    function go(n) {
+      cur = (n + items.length) % items.length;
+      items.forEach(function (s, i) {
+        s.classList.toggle("on", i === cur);
+        s.setAttribute("aria-hidden", i === cur ? "false" : "true");
+      });
+      dots.forEach(function (d, i) {
+        d.setAttribute("aria-current", i === cur ? "true" : "false");
+      });
+    }
+    function play() {
+      if (reduce || timer) return;
+      timer = setInterval(function () {
+        go(cur + 1);
+      }, 5000);
+    }
+    function stop() {
+      clearInterval(timer);
+      timer = null;
+    }
+    function restart() {
+      stop();
+      play();
+    }
+    box.querySelector(".sl-prev").addEventListener("click", function () {
+      go(cur - 1);
+      restart();
+    });
+    box.querySelector(".sl-next").addEventListener("click", function () {
+      go(cur + 1);
+      restart();
+    });
+    box.addEventListener("mouseenter", stop);
+    box.addEventListener("mouseleave", play);
+    box.addEventListener("focusin", stop);
+    box.addEventListener("focusout", play);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop();
+      else play();
+    });
+    var x0 = null;
+    box.addEventListener(
+      "touchstart",
+      function (e) {
+        x0 = e.touches[0].clientX;
+      },
+      { passive: true },
+    );
+    box.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0,
+        rtl = document.documentElement.dir === "rtl";
+      if (Math.abs(dx) > 40) {
+        go(cur + (dx < 0 !== rtl ? 1 : -1));
+        restart();
+      }
+      x0 = null;
+    });
+    go(0);
+    play();
+  }
   var saved = "en";
   try {
     saved = localStorage.getItem("madrasa-lang") || "en";
